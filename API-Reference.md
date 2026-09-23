@@ -2,7 +2,7 @@
 
 # API Reference
 
-_Generated from source on 2026-09-20 19:29 UTC_
+_Generated from source on 2026-09-23 23:32 UTC_
 
 ## Authentication API (`/api/auth`)
 
@@ -13,7 +13,6 @@ router.post("/register-options", authLimiter, async (req: Request, res: Response
 router.post("/verify-registration", strictLimiter, async (req: Request, res: Response) => {
 router.post("/login-options", authLimiter, async (req: Request, res: Response) => {
 router.post("/verify-login", strictLimiter, async (req: Request, res: Response) => {
-router.post("/magic-link", authLimiter, async (req: Request, res: Response) => {
 
 ## Auth Endpoints Detail
 

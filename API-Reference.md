@@ -2,14 +2,13 @@
 
 # API Reference
 
-_Generated from source on 2026-09-27 18:13 UTC_
+_Generated from source on 2026-09-28 23:38 UTC_
 
 ## Authentication API (`/api/auth`)
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
 router.get("/", (_req: Request, res: Response) => {
-router.post("/has-passkey", authLimiter, async (req: Request, res: Response) => {
 router.post("/register-options", authLimiter, async (req: Request, res: Response) => {
 router.post("/verify-registration", strictLimiter, async (req: Request, res: Response) => {
 router.post("/login-options", authLimiter, async (req: Request, res: Response) => {

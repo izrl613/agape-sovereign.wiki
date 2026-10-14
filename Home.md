@@ -1,53 +1,54 @@
-# agape.sovereign Wiki
+<!-- AUTO-GENERATED — do not edit directly. Edit README.md instead. -->
+# Vertex AI Studio Frontend App with Node.js Backend
 
-> **Agape Sovereign | Architect AI** — An AI Digital Identity Sovereign Restoration Web App
+This repository contains a frontend and a Node.js backend, designed to run together.
+The backend acts as a proxy, handling Google Cloud API calls.
 
-**Live:** [sovereign.nyc](https://sovereign.nyc) | **Repo:** [izrl613/agape-sovereign](https://github.com/izrl613/agape-sovereign) | **Status:** Production
+This project is intended for demonstration and prototyping purposes only.
+It is not intended for use in a production environment.
 
----
+## Prerequisites
 
-## What is agape.sovereign?
+To run this application locally, you need:
 
-agape.sovereign is a zero-knowledge, privacy-first platform for **Digital Identity Federated Footprint (DIFF)** intelligence. It empowers users to scan, analyze, and reclaim control over their digital identity across 16 identity vectors — from email breaches to biometric exposure — using AI analysis and compliance-grade encrypted reporting.
+*   **[Google Cloud SDK / gcloud CLI](https://cloud.google.com/sdk/docs/install)**: Follow the instructions to install the SDK.
 
-Built entirely on **Firebase free-tier infrastructure** + **Google AI services**, with no paid cloud dependencies.
+*   **gcloud Initialization**:
+    *   Initialize the gcloud CLI:
+        ```bash
+        gcloud init
+        ```
+    *   Authenticate for Application Default Credentials (needed to call Google Cloud APIs):
+        ```bash
+        gcloud auth application-default login
+        ```
 
----
+*   **Node.js and npm**: Ensure you have Node.js and its package manager, `npm`, installed on your machine.
 
-## Core Components
+## Project Structure
 
-| Component | Description |
-|-----------|-------------|
-| **Architect AI** | DIFF scanning engine — 16-vector digital identity analysis |
-| **Sovereign PWA** | Next.js 15 + React 19 frontend, WebAuthn passkey auth |
-| **Local LLM PWA** | Offline AI chat via Ollama — zero cloud dependencies |
-| **Agent System** | Multi-agent orchestration via MCP + Genkit |
-| **Cloud Functions** | Firebase backend for scan processing and PDF generation |
+The project is organized into two main directories:
 
----
+*   `frontend/`: Contains the Frontend application code.
+*   `backend/`: Contains the Node.js/Express server code to proxy Google Cloud API calls.
 
-## Wiki Navigation
+## Backend Environment Variables
 
-| Page | Description |
-|------|-------------|
-| [[Architecture]] | Full system architecture and tech stack |
-| [[Architect-AI]] | DIFF platform: 16 identity vectors, scoring system |
-| [[Quick-Start]] | Get up and running in 5 minutes |
-| [[Deployment]] | Complete deployment and configuration guide |
-| [[Integration-Guide]] | Developer technical reference |
-| [[Security]] | Zero-knowledge security model and policies |
-| [[Local-LLM-PWA]] | Offline AI chat component — Ollama + Genkit |
-| [[Agent-System]] | Multi-agent system, MCP server, orchestration |
-| [[Changelog]] | Version history and release notes |
+The `backend/.env.local` file is automatically generated when you download this application.
+It contains essential Google Cloud environment variables pre-configured based on your project settings at the time of download.
 
----
+The variables set in `backend/.env.local` are:
+*   `API_BACKEND_PORT`: The port the backend API server listens on (e.g., `5000`).
+*   `API_PAYLOAD_MAX_SIZE`: The maximum size of the request payload accepted by the backend server (e.g., `5mb`).
+*   `GOOGLE_CLOUD_LOCATION`: The Google Cloud region associated with your project.
+*   `GOOGLE_CLOUD_PROJECT`: Your Google Cloud Project ID.
 
-## Mission
+**Note:** These variables are automatically populated during the download process.
+You can modify the values in `backend/.env.local` if you need to change them.
 
-> *Reclaim Your Digital Sovereignty.*
+## Installation and Running the App
 
-agape.sovereign gives individuals full visibility and control over their digital identity footprint — shifting power from data brokers and surveillance systems back to the individual through AI-assisted analysis, encrypted reporting, and actionable privacy guidance.
+To install dependencies and run your Google Cloud Vertex AI Studio App locally, execute the following command:
 
----
-
-*Last updated: 2026-07-27 | Branch: main | Mapped from Devin wiki*
+```bash
+npm install && npm run dev

@@ -1,5 +1,4 @@
-<!-- AUTO-GENERATED — do not edit directly. Edit QUICKSTART.md instead. -->
-# ⚡ Architect AI — Quick Start (5 Minutes)
+# â¡ Architect AI â Quick Start (5 Minutes)
 
 ## Get Up & Running Fast
 
@@ -10,7 +9,7 @@
 
 ---
 
-## 🚀 Quick Deployment (Copy & Paste)
+## ð Quick Deployment (Copy & Paste)
 
 ### 1. Clone & Install
 ```bash
@@ -55,7 +54,7 @@ npm run build
 firebase deploy --only hosting
 ```
 
-### 5. Done! 🎉
+### 5. Done! ð
 ```
 Live URL: https://agape-sovereign.web.app
 Admin Panel: https://agape-sovereign.web.app (if logged in as admin)
@@ -63,7 +62,7 @@ Admin Panel: https://agape-sovereign.web.app (if logged in as admin)
 
 ---
 
-## 🧪 Local Development (5 min)
+## ð§ª Local Development (5 min)
 
 ```bash
 # Terminal 1: Start Firebase Emulator
@@ -77,7 +76,7 @@ NEXT_PUBLIC_USE_FIREBASE_EMULATOR=true npm run dev
 
 ---
 
-## 📊 Verify Deployment
+## ð Verify Deployment
 
 ```bash
 # Check all services deployed
@@ -95,7 +94,7 @@ firebase open hosting:site
 
 ---
 
-## 🔑 First Steps
+## ð First Steps
 
 1. Visit **https://agape-sovereign.web.app**
 2. Click **"Continue with Google"**
@@ -106,7 +105,7 @@ firebase open hosting:site
 
 ---
 
-## 📝 Key Files
+## ð Key Files
 
 | File | Purpose |
 |------|---------|
@@ -119,7 +118,7 @@ firebase open hosting:site
 
 ---
 
-## 🆘 Troubleshooting
+## ð Troubleshooting
 
 ### "Module not found: firebase"
 ```bash
@@ -141,15 +140,15 @@ npm install firebase firebase-admin
 
 ---
 
-## 📞 Need Help?
+## ð Need Help?
 
-- 📧 Email: idin@agape.nyc
-- 🔗 Docs: See `ARCHITECT_AI_README.md`
-- 🏗️ Integration: See `INTEGRATION_GUIDE.md`
-- 🚀 Deployment: See `DEPLOYMENT_GUIDE.md`
+- ð§ Email: idin@agape.nyc
+- ð Docs: See `ARCHITECT_AI_README.md`
+- ðï¸ Integration: See `INTEGRATION_GUIDE.md`
+- ð Deployment: See `DEPLOYMENT_GUIDE.md`
 
 ---
 
-**Architect AI — Reclaim Your Digital Sovereignty**
+**Architect AI â Reclaim Your Digital Sovereignty**
 
-**Status**: ✅ Production Ready
+**Status**: â Production Ready

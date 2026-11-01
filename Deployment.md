@@ -1,5 +1,4 @@
-<!-- AUTO-GENERATED — do not edit directly. Edit DEPLOYMENT_GUIDE.md instead. -->
-# 🚀 Architect AI — Complete Deployment Guide
+# ð Architect AI â Complete Deployment Guide
 
 ## Agape Sovereign Enclave 2026 | DIFF Intelligence Platform
 
@@ -7,7 +6,7 @@ This guide will walk you through deploying Architect AI on Firebase free tier wi
 
 ---
 
-## ✅ Pre-Deployment Checklist
+## â Pre-Deployment Checklist
 
 - [ ] Firebase project created: **agape-sovereign**
 - [ ] Node.js 20+ installed
@@ -18,10 +17,10 @@ This guide will walk you through deploying Architect AI on Firebase free tier wi
 
 ---
 
-## 🔑 Your Firebase Credentials
+## ð Your Firebase Credentials
 
 ```
-📊 Firebase Console: https://console.firebase.google.com/project/agape-sovereign
+ð Firebase Console: https://console.firebase.google.com/project/agape-sovereign
 
 Project ID: agape-sovereign
 Auth Domain: agape-sovereign.firebaseapp.com
@@ -33,7 +32,7 @@ Measurement ID: G-6YG9BGTWDD
 
 ---
 
-## 📦 Step 1: Clone & Install Dependencies
+## ð¦ Step 1: Clone & Install Dependencies
 
 ```bash
 # Clone the repository
@@ -52,16 +51,16 @@ cd ..
 
 **Expected Output:**
 ```
-✓ next@15.x.x
-✓ react@19.x.x
-✓ firebase@10.x.x
-✓ firebase-admin@12.x.x
-✓ firebase-functions@5.x.x
+â next@15.x.x
+â react@19.x.x
+â firebase@10.x.x
+â firebase-admin@12.x.x
+â firebase-functions@5.x.x
 ```
 
 ---
 
-## 🔧 Step 2: Configure Environment Variables
+## ð§ Step 2: Configure Environment Variables
 
 ### Create `.env.local`
 
@@ -117,7 +116,7 @@ NEXT_PUBLIC_USE_FIREBASE_EMULATOR=false
 
 ---
 
-## 🔐 Step 3: Initialize Firebase CLI
+## ð Step 3: Initialize Firebase CLI
 
 ```bash
 # Login to Firebase
@@ -144,7 +143,7 @@ firebase use agape-sovereign
 
 ---
 
-## 🛡️ Step 4: Deploy Firestore Security Rules
+## ð¡ï¸ Step 4: Deploy Firestore Security Rules
 
 Firestore rules ensure **zero-knowledge** architecture where users can only access their own data.
 
@@ -153,8 +152,8 @@ Firestore rules ensure **zero-knowledge** architecture where users can only acce
 firebase deploy --only firestore:rules
 
 # Expected output:
-# ✔ firestore.rules uploaded
-# ✔ Firestore Rules have been successfully deployed
+# â firestore.rules uploaded
+# â Firestore Rules have been successfully deployed
 ```
 
 ### Verify Rules
@@ -170,7 +169,7 @@ firebase firestore:indexes
 
 ---
 
-## ☁️ Step 5: Deploy Cloud Functions
+## âï¸ Step 5: Deploy Cloud Functions
 
 Cloud Functions handle DIFF scanning, PDF generation, and cleanup tasks.
 
@@ -185,10 +184,10 @@ npm run deploy
 firebase deploy --only functions
 
 # Expected output:
-# ✔ Function initiateDIFFScan deployed
-# ✔ Function generateDIFFReport deployed
-# ✔ Function cleanupOldReports deployed
-# ✔ Function healthCheck deployed
+# â Function initiateDIFFScan deployed
+# â Function generateDIFFReport deployed
+# â Function cleanupOldReports deployed
+# â Function healthCheck deployed
 ```
 
 ### Verify Function Deployment
@@ -225,7 +224,7 @@ curl https://us-central1-agape-sovereign.cloudfunctions.net/healthCheck
 
 ---
 
-## 🏗️ Step 6: Build Next.js Application
+## ðï¸ Step 6: Build Next.js Application
 
 ```bash
 # Go back to root
@@ -235,23 +234,23 @@ cd ..
 npm run build
 
 # Expected output:
-# ✓ Compiled successfully
-# ✓ Linting and checking validity of types
-# ✓ Creating an optimized production build
+# â Compiled successfully
+# â Linting and checking validity of types
+# â Creating an optimized production build
 # Route (pages) Size
-# ○ /   42 KB
+# â /   42 KB
 ```
 
 ---
 
-## 🚀 Step 7: Deploy to Firebase Hosting
+## ð Step 7: Deploy to Firebase Hosting
 
 ```bash
 # Deploy to Firebase Hosting
 firebase deploy --only hosting
 
 # Expected output:
-# ✔ hosting[agape-sovereign]: Release complete
+# â hosting[agape-sovereign]: Release complete
 # 
 # Project Console: https://console.firebase.google.com/project/agape-sovereign
 # Hosting URL: https://agape-sovereign.web.app
@@ -271,14 +270,14 @@ firebase open hosting:site
 
 ---
 
-## 🎯 Step 8: Complete Deployment
+## ð¯ Step 8: Complete Deployment
 
 ```bash
 # Deploy everything at once (if not done individually)
 firebase deploy
 
 # Expected output:
-# ✔ Deploy complete!
+# â Deploy complete!
 # 
 # Project Console: https://console.firebase.google.com/project/agape-sovereign
 # Hosting URL: https://agape-sovereign.web.app
@@ -286,7 +285,7 @@ firebase deploy
 
 ---
 
-## 📊 Step 9: Verify Everything is Working
+## ð Step 9: Verify Everything is Working
 
 ### 1. Check Firebase Console
 
@@ -296,11 +295,11 @@ https://console.firebase.google.com/project/agape-sovereign
 
 Go through each section:
 
-- **Authentication** → Check OAuth providers (Google, Apple)
-- **Firestore** → Verify collections initialized
-- **Storage** → Check bucket accessible
-- **Cloud Functions** → All 4 functions deployed
-- **Hosting** → Latest release active
+- **Authentication** â Check OAuth providers (Google, Apple)
+- **Firestore** â Verify collections initialized
+- **Storage** â Check bucket accessible
+- **Cloud Functions** â All 4 functions deployed
+- **Hosting** â Latest release active
 
 ### 2. Test Authentication
 
@@ -326,14 +325,14 @@ Go through each section:
 
 ### 5. Test Admin Portal
 
-1. If logged in as `idin@agape.nyc`, click **⬡ ADMIN** button
+1. If logged in as `idin@agape.nyc`, click **â¬¡ ADMIN** button
 2. See infrastructure stats
 3. View Firebase services status
 4. Check audit trail
 
 ---
 
-## 🧪 Local Development (Optional)
+## ð§ª Local Development (Optional)
 
 ### Run Firebase Emulator
 
@@ -342,7 +341,7 @@ Go through each section:
 firebase emulators:start
 
 # Expected output:
-# ✔ All emulators started, it is now safe to connect your app.
+# â All emulators started, it is now safe to connect your app.
 # View Emulator UI at http://localhost:4000
 ```
 
@@ -360,7 +359,7 @@ npm run dev
 
 ---
 
-## 🔍 Monitoring & Troubleshooting
+## ð Monitoring & Troubleshooting
 
 ### Check Cloud Function Logs
 
@@ -397,14 +396,14 @@ firebase hosting:releases:list
 
 ### Common Issues & Fixes
 
-#### ❌ "Cannot find module 'firebase-admin'"
+#### â "Cannot find module 'firebase-admin'"
 ```bash
 cd functions
 npm install
 npm run deploy
 ```
 
-#### ❌ "Quota exceeded"
+#### â "Quota exceeded"
 - Check current usage: Firebase Console > Settings > Usage
 - Free tier limits:
   - 50K Firestore reads/day
@@ -412,18 +411,18 @@ npm run deploy
   - 5GB Storage
   - 2M Cloud Function invocations/month
 
-#### ❌ "Permission denied" on Firestore
+#### â "Permission denied" on Firestore
 - Run: `firebase deploy --only firestore:rules`
 - Verify rules deployed correctly
 
-#### ❌ "Passkey not binding"
+#### â "Passkey not binding"
 - Check browser console for WebAuthn errors
 - Ensure HTTPS in production
 - Test in Chrome/Safari/Edge (best support)
 
 ---
 
-## 🔐 Post-Deployment Security Checklist
+## ð Post-Deployment Security Checklist
 
 - [ ] Enable Firebase App Check (production only)
 - [ ] Set up custom domain with SSL
@@ -436,7 +435,7 @@ npm run deploy
 
 ---
 
-## 📈 Scaling Considerations
+## ð Scaling Considerations
 
 ### Free Tier Limits
 - **Firestore**: 50K reads, 20K writes daily
@@ -459,7 +458,7 @@ npm run deploy
 
 ---
 
-## 🎓 Next Steps
+## ð Next Steps
 
 1. **Customize Branding**
    - Update favicon (`public/favicon.ico`)
@@ -484,7 +483,7 @@ npm run deploy
 
 ---
 
-## 📞 Support & Resources
+## ð Support & Resources
 
 ### Documentation
 - Firebase Docs: https://firebase.google.com/docs
@@ -498,12 +497,12 @@ npm run deploy
 - Cloud Functions Logs: https://console.cloud.google.com/functions
 
 ### Contact
-📧 **Email**: idin@agape.nyc  
-🔗 **Website**: https://agape-sovereign.nyc
+ð§ **Email**: idin@agape.nyc  
+ð **Website**: https://agape-sovereign.nyc
 
 ---
 
-## ✅ Deployment Complete!
+## â Deployment Complete!
 
 Your **Architect AI** instance is now live and ready to process real-time DIFF scans.
 
@@ -515,6 +514,6 @@ Your **Architect AI** instance is now live and ready to process real-time DIFF s
 
 **Version**: 1.0.0  
 **Last Updated**: May 5, 2026  
-**Status**: Production Ready ✅
+**Status**: Production Ready â
 
-**Architect AI — Reclaim Your Digital Sovereignty.**
+**Architect AI â Reclaim Your Digital Sovereignty.**

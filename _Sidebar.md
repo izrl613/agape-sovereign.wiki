@@ -6,6 +6,10 @@
 - [[Quick-Start]]
 - [[Architecture]]
 
+## Agents
+
+- [[Sovereign-Agents]]
+
 ## Guides
 
 - [[Authentication]]

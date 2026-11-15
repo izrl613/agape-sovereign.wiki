@@ -1,3 +1,4 @@
+<!-- AUTO-GENERATED — do not edit directly. Edit INTEGRATION_GUIDE.md instead. -->
 # 🏗️ Architect AI — Integration & Development Guide
 
 ## Complete Technical Reference for Developers

@@ -1,31 +1,61 @@
-# Security
+<!-- AUTO-GENERATED — do not edit directly. Edit SECURITY.md instead. -->
+# Security Policy
+
+## Supported Versions
+
+| Version | Supported          | Security Updates |
+| ------- | ------------------ | ----------------- |
+| 2.0.x   | :white_check_mark: | Yes               |
+| 1.0.x   | :x:                | No                |
+| < 1.0   | :x:                | No                |
+
+**Current Production Version**: 2.0.x
 
 ## Security Status
 
-**✅ Audit Verified (November 3, 2026)**: The system underwent comprehensive automated and architectural verification (`SECURITY_AUDIT_REPORT_2026-11-03.md`) and was confirmed **FULLY COMPLIANT** with the Agape Sovereign Enclave 2026 zero-knowledge specifications.
+**Last Security Audit**: August 22, 2026
+**Audit Status**: Critical vulnerabilities identified - See [docs/SECURITY_AUDIT_REPORT.md](docs/SECURITY_AUDIT_REPORT.md)
 
-### Security Hardening Achievements
-1. **AES-256-GCM Envelope Encryption (`src/lib/encryption.ts`, `src/services/envelopeService.ts`)**: Data Encryption Keys (DEKs) wrapped via hardware-backed WebAuthn passkeys and 120-bit entropy recovery codes. Memory sanitized via zero-fill buffer overwrites immediately after use.
-2. **Peppering & SHA-256 Fingerprinting (`SovereignEncryption.generateIntegrityHash`)**: Cryptographic peppering with server secret salt guarantees tamper detection across all vector receipts.
-3. **Strict Zero-Grey & Isolation Mandate**: UI strictly bound to Deep Sovereign Dark Blue (`#0B1020`) and the Neon Triad (Magenta `#FF2E9F`, Electric Blue `#00D4FF`, Burnt Orange `#FF7A18`).
-4. **Local-First AI & In-Memory PDF Compilation**: Offline inference via Ollama/LMStudio; client-side RAM compilation using `jsPDF` preventing any outbound transmission of unencrypted PII.
-5. **Rate-Limiter & Free-Tier Guard (`src/services/quotaGuard.ts`)**: Hard-capped 15 RPM protection ensuring $0.00 cloud operational cost.
+### Known Critical Vulnerabilities (Pending Fix)
+1. Simulated passkey authentication (signature verification not implemented)
+2. Non-persisted master encryption keys (data loss risk on restart)
+3. Master key injection capability
+4. AES-GCM parameter swap vulnerability
 
----
+**Timeline**: Estimated 2-4 weeks for critical fixes, 4-8 weeks for complete security architecture redesign.
 
-## Security Model
+## Reporting a Vulnerability
 
-agape.sovereign is built on a **zero-knowledge, privacy-first** security architecture. No user data is ever exposed to administrators or third parties beyond what is strictly required.
+### How to Report
+If you discover a security vulnerability in agape-sovereign, please report it responsibly:
 
----
+1. **Do not** open a public GitHub issue
+2. Email: `idin@agape.nyc` with subject `[SECURITY] agape-sovereign vulnerability`
+3. Include as much detail as possible:
+   - Description of the vulnerability
+   - Steps to reproduce
+   - Potential impact
+   - Suggested fix (if known)
 
-## Core Principles
+### Response Timeline
+- **Initial response**: Within 48 hours
+- **Assessment**: Within 7 days
+- **Fix timeline**: Based on severity (Critical: 48-72 hours, High: 7 days, Medium: 14 days, Low: 30 days)
+
+### What to Expect
+- We will acknowledge receipt of your report
+- We will provide regular updates on our progress
+- If the vulnerability is accepted, we will work on a fix
+- If declined, we will explain our reasoning
+- We will credit you in the security advisory (unless you request anonymity)
+
+## Security Features
 
 ### Zero-Knowledge Architecture
-- User scan data is encrypted before storage
-- Admin accounts cannot access user-specific DIFF results
-- Encryption keys are derived from user credentials
-- AES-256-GCM encryption applied at the Firestore document level
+- User data encrypted before storage (AES-256-GCM)
+- Admin accounts cannot access user-specific data
+- Encryption keys derived from user credentials
+- Firestore document-level encryption
 
 ### Authentication Layers
 | Layer | Technology | Strength |
@@ -36,84 +66,44 @@ agape.sovereign is built on a **zero-knowledge, privacy-first** security archite
 | Session Integrity | Firebase Auth tokens | Short-lived JWTs |
 
 ### Data Isolation
-- Each user's data is isolated via Firestore security rules
-- `firestore.rules` enforces user-scoped read/write access
-- Storage access controlled via `storage.rules`
-- No cross-user data access possible at the security rules level
+- User-scoped Firestore security rules
+- Storage access controlled via security rules
+- No cross-user data access possible
+- Audit logging for all security events
 
----
+## Compliance
 
-## Firestore Security Rules
-
-User data is strictly isolated:
-
-```javascript
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    // Users can only access their own documents
-    match /users/{userId} {
-      allow read, write: if request.auth.uid == userId;
-    }
-    match /diff_scans/{scanId} {
-      allow read, write: if request.auth.uid == resource.data.userId;
-    }
-    match /diff_reports/{reportId} {
-      allow read: if request.auth.uid == resource.data.userId;
-    }
-  }
-}
-```
-
----
-
-## Compliance Certifications
-
-| Standard | Status | Notes |
-|---------|--------|-------|
-| **ECRA 2026** | In Progress | Pending security audit fixes |
-| **GDPR** | Partially Implemented | Rights implemented, audit pending |
-| **CCPA** | Partially Implemented | Rights implemented, audit pending |
+| Standard | Status |
+|---------|--------|
+| ECRA 2026 | In Progress |
+| GDPR | Partially Implemented |
+| CCPA | Partially Implemented |
 
 ### GDPR Rights Implemented
-- **Right to Access** — Users can export all their data
-- **Right to Deletion** — Account deletion removes all Firestore + Storage data
-- **Data Minimization** — Only data required for DIFF analysis is collected
-- **Consent** — Explicit opt-in for each scan type
+- Right to Access (data export)
+- Right to Deletion (account deletion removes all data)
+- Data Minimization (only required data collected)
+- Consent (explicit opt-in for each scan type)
 
----
+## Security Resources
 
-## Reporting Vulnerabilities
+- [Security Audit Report](docs/SECURITY_AUDIT_REPORT.md) - Detailed vulnerability analysis
+- [Wiki Security Page](wiki/Security.md) - Security model and architecture
+- [Firestore Security Rules](firestore.rules) - Database access controls
+- [Storage Security Rules](storage.rules) - File storage access controls
 
-To report a security vulnerability:
+## Best Practices for Contributors
 
-1. **Do not** open a public GitHub issue
-2. Email: `idin@agape.nyc` with subject `[SECURITY] agape-sovereign`
-3. Include: description, reproduction steps, potential impact
-4. Expected response time: within 48 hours
+1. Never commit secrets or API keys
+2. Use `.env.example` for environment variable templates
+3. Follow security review process for sensitive changes
+4. Test security rules locally with Firebase emulators
+5. Review security scan results in PRs
 
----
+## Security Tooling
 
-## Supported Versions
-
-| Version | Security Updates | Status |
-|---------|-----------------|--------|
-| 2.0.x | ✅ Supported | Production |
-| 1.0.x | ❌ End of Life | Deprecated |
-| < 1.0 | ❌ End of Life | Unsupported |
-
----
-
-## Audit Trail
-
-All security-relevant events are logged to the immutable `/audit_logs` Firestore collection:
-
-- Authentication events (login, passkey binding, MFA)
-- DIFF scan initiation and completion
-- Report generation and access
-- Admin portal access
-- Data deletion requests
-
----
-
-*Report vulnerabilities to idin@agape.nyc. Do not disclose publicly before a fix is available.*
+- **Gitleaks**: Secret scanning configured
+- **Trufflehog**: Additional secret detection
+- **CodeQL**: Static analysis (GitHub Actions)
+- **Dependabot**: Automated dependency updates
+- **Dependency Review**: License and vulnerability checking

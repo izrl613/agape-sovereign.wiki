@@ -2,7 +2,7 @@
 
 # API Reference
 
-_Generated from source on 2026-11-17 02:33 UTC_
+_Generated from source on 2026-11-26 19:48 UTC_
 
 ## Authentication API (`/api/auth`)
 

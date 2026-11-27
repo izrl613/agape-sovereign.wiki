@@ -2,7 +2,7 @@
 
 # API Reference
 
-_Generated from source on 2026-11-26 20:36 UTC_
+_Generated from source on 2026-11-27 11:54 UTC_
 
 ## Authentication API (`/api/auth`)
 
@@ -13,6 +13,8 @@ router.post("/register-options", authLimiter, async (req: Request, res: Response
 router.post("/verify-registration", strictLimiter, async (req: Request, res: Response) => {
 router.post("/login-options", authLimiter, async (req: Request, res: Response) => {
 router.post("/verify-login", strictLimiter, async (req: Request, res: Response) => {
+router.get("/passkeys", authLimiter, async (req: Request, res: Response) => {
+router.delete("/passkeys/:credentialId", strictLimiter, async (req: Request, res: Response) => {
 
 ## Auth Endpoints Detail
 

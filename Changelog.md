@@ -1,22 +1,19 @@
+<!-- AUTO-GENERATED — do not edit directly. Edit CHANGELOG.md instead. -->
 # Agape Sovereign — Full Journey Changelog
 
 > _From Project Genesis to v2.0 — every commit, issue, and milestone documented._
-> _Repo created: 2026-04-20 · Last updated: 2026-12-10_
+> _Repo created: 2026-04-20 · Last updated: 2026-11-09_
 
 ---
 
 ## Phase 4 — v2.0 Identity Vectors & Shield Platform _(Jul 2026 · In Progress)_
 
-### Milestone: `Phase 4 — v2.0 Identity Vectors & Shield Platform` (due 2026-07-30 · Extended)
+### Milestone: `Phase 4 — v2.0 Identity Vectors & Shield Platform` (due 2026-07-30)
 
-**Status**: Phase 4 milestone extended due to critical security audit findings. Security hardening in progress (October 2026).
-
-**Highlights:** Firebase deploy reliability overhaul, autonomous agentic workflows, sovereign pipeline v1 complete, LM Studio integration, NotebookLM documentation, YouTube script outline, security hardening.
+**Highlights:** Firebase deploy reliability overhaul, autonomous agentic workflows, sovereign pipeline v1 complete, LM Studio integration, NotebookLM documentation, YouTube script outline.
 
 | Date | Type | Description |
 |------|------|-------------|
-| 2026-12-10 | `fix` | Regression recovery: restore least-privilege Firestore rules (blanket authenticated read/write removed), re-export `authApi`/`architectApi`, restore auth/WebAuthn/CSRF runtime dependencies, add integrity review. Lint, typecheck, 22 tests, functions build pass |
-| 2026-12-10 | `fix` | Production-readiness hardening: restore `authApi`/`architectApi` exports, declare missing function dependencies, close unsigned-cookie and passkey-takeover paths, top-level admin claims, remove hard-coded admin emails, per-device passkey DEK wrap, repair Threat Radar + typecheck. Lint, typecheck, 22 tests, and both builds pass |
 | 2026-11-09 | `fix` | Add tsconfigRootDir and ESLint configuration across functions |
 | 2026-11-05 | `feat` | Add project documentation, CLAUDE.md guidance, and functions ESLint setup |
 | 2026-11-05 | `feat` | Implement core sovereign engine, differential modules, and security services |
@@ -54,14 +51,6 @@
 | 2026-07-20 | `deps` | bump `github/codeql-action` from 3 to 4 |
 | 2026-07-20 | `deps` | bump `typescript` from 6.0.3 to 7.0.2 in functions |
 | 2026-07-20 | `deps` | bump `actions/setup-node` from 4 to 7 |
-| 2026-10-13 | `security` | Fix git repository corruption (remove .DS_Store from .git refs) |
-| 2026-10-13 | `security` | Clean up 58 .DS_Store files throughout repository |
-| 2026-10-13 | `security` | Clean up 27 stale branches (dependabot, devin, copilot, arena, etc.) |
-| 2026-10-13 | `security` | Harden Firestore security rules with owner-based access control |
-| 2026-10-13 | `security` | Update admin function to use custom claims instead of hardcoded emails |
-| 2026-10-13 | `docs` | Update root SECURITY.md with project-specific information |
-| 2026-10-13 | `docs` | Update wiki Security.md to reflect August 2026 audit findings |
-| 2026-10-13 | `docs` | Update wiki Changelog.md with Phase 4 extension status |
 | 2026-07-20 | `deps` | bump various npm_and_yarn groups across workspaces |
 | 2026-07-20 | `deps` | bump `firebase-functions-test` from 3.4.1 to 3.5.0 |
 | 2026-07-20 | `deps` | bump `gitleaks/gitleaks-action` from 2 to 3 |
@@ -258,10 +247,10 @@
 | **Closed issues** | 66 |
 | **Total issues** | 97 |
 | **Milestones** | 5 (Phase 0–4) |
-| **Branches** | 8 (after cleanup) |
+| **Branches** | 27 |
 | **Releases** | 2 (v1.0.0, v2.0.0-alpha) |
 | **Workflows** | 13 GitHub Actions |
-| **Wiki pages** | 11 (Architecture, Security, Changelog, etc.) |
+| **Wiki pages** | 5+ (Architecture, Agent Pipeline, Deployment, Billing, Journey) |
 | **Discussions** | Enabled |
 | **Projects (v2)** | Active |
 | **Stars** | 1 |
@@ -270,26 +259,10 @@
 
 ---
 
-## Remaining Work (as of 2026-10-13)
+## Remaining Work (as of 2026-07-21)
 
-### Phase 4 — Extended Due to Security Audit
+### Phase 4 — Must Complete by 2026-07-30
 
-**Security Hardening Completed (October 2026)**:
-- [x] Git repository corruption fixed (.DS_Store files removed)
-- [x] 58 .DS_Store files cleaned up throughout repository
-- [x] 27 stale branches deleted (dependabot, devin, copilot, arena, etc.)
-- [x] Firestore security rules hardened with owner-based access control
-- [x] Admin function updated to use custom claims
-- [x] Security documentation updated to reflect audit findings
-
-**Remaining Security Tasks**:
-- [ ] Implement actual WebAuthn signature verification (critical)
-- [ ] Implement secure key storage (KMS or secure key store) (critical)
-- [ ] Remove master_key injection capability (critical)
-- [ ] Fix AES-GCM parameter swap vulnerability (critical)
-- [ ] Deploy custom claims for admin users (required for Firestore rules)
-
-**Remaining Phase 4 Tasks**:
 - [ ] **Issue #84** — Phase 4 Identity Vectors & Shield Platform
 - [ ] **Issue #79** — Near-Zero Cost GCP Monitoring & Logging Setup
 - [ ] **Issue #78** — Firebase > GCP Cost Analysis & Remediation Plan
@@ -298,10 +271,59 @@
 - [ ] **Issue #24** — Stage 3: PDF report generator + retention
 - [ ] **Issue #23** — Stage 2: NUKED/KNOXED + Sovereign Score engine
 - [ ] **Issue #22** — Stage 1A1: Email Breach & Metadata Scanner
+- [ ] **10 open Dependabot PRs** — dependency updates across workspaces
 - [ ] **GCP credit preservation** — stretch $1,000 to 2027-01-26
-- [ ] **Firebase deploy** — push main branch to production (after security fixes)
+- [ ] **Firebase deploy** — push main branch to production
+
+---
+
+## [2026-12-10] Production Readiness Hardening
+
+### Fixed
+- **Cloud Functions exports restored** (`functions/src/index.ts`): `authApi` and `architectApi` are exported again so `firebase deploy --only functions` actually publishes both services.
+- **Declared runtime dependencies** (`functions/package.json`): added previously undeclared imports (`express`, `cookie-parser`, `cors`, `csrf-csrf`, `@simplewebauthn/server` v13, `@google-cloud/error-reporting`, `@google-cloud/bigquery`, `jspdf`) so a clean install can build and deploy.
+- **CSRF token issue path** (`functions/src/auth.ts`): migrated to `csrf-csrf` v3 `generateToken` and `getTokenFromRequest`; token issuance now fails closed with a logged 500 instead of an unhandled exception.
+- **Session cookie trust** (`functions/src/auth.ts`): unsigned `__session` cookies are no longer accepted; only signed cookies resolve a ceremony.
+- **Passkey registration takeover paths** (`functions/src/auth.ts`): unauthenticated callers can only register a brand-new email; existing accounts require a matching Bearer token, anonymous sessions are rejected, and `verify-registration` no longer trusts a client-supplied `userId`.
+- **Admin custom claim** (`functions/src/auth.ts`): claims are passed at the top level to `createCustomToken`, so `admin: true` is actually honoured by Firebase Auth.
+- **Frontend admin authority** (`frontend/context/SovereignContext.tsx`): removed hard-coded `ADMIN_EMAILS` and the unverified passkey `sessionStorage` restore path; admin status now comes only from verified ID-token claims.
+- **Passkey DEK wrapping** (`frontend/services/sha256Vault.ts`): v2 wraps use a per-device AES-GCM key stored only in this browser instead of the shared public constant; legacy v1 wraps remain readable.
+- **Threat Radar** (`frontend/components/ThreatRadarView.tsx`): updated to the current `aggregateLiveThreatFeeds` / `correlateThreatsWithVectors` / `executeCountermeasure` API.
+- **Type errors** (`frontend/auth/passkey-service.ts`, `frontend/context/SovereignContext.tsx`): replaced the missing `postWithCsrf` helper, aligned DEK wrap signatures, and removed the obsolete `register(..., idToken)` argument.
+- **Test command** (`package.json`): `npm test` now runs the repo's Vitest security suite instead of a non-existent `functions` test script.
+
+### Verified
+- `npm run lint` — PASS (0 warnings)
+- `npm run typecheck` — PASS
+- `npm test` — 4 files / 22 tests PASS
+- `npm run build` (frontend) — PASS
+- `npm --prefix functions run build` — PASS
+
+### Still Open
+- Final hardware-bound production deploy and public beta launch (Milestone 5).
+- Stable `PASSKEY_COOKIE_SIGNING_KEY` should be set in Secret Manager (deploy currently tolerates an ephemeral per-instance key).
+- WebAuthn PRF binding would further strengthen the device-held passkey wrap.
+
+---
+
+## [2026-12-10] Regression Recovery — Auth & Firestore Isolation
+
+### Fixed
+- **Firestore rules restored** (`firestore.rules`): the blanket `allow read, write: if request.auth != null` introduced in `66764a11a` was replaced with the full least-privilege ruleset (owner-only receipts/enclave, server-only challenges/credentials, explicit default-deny). This closes cross-user read/write, including via anonymous auth.
+- **Cloud Functions exports restored** (`functions/src/index.ts`): `authApi` and `architectApi` are re-exported again after the refactor removed them.
+- **Auth runtime dependencies restored** (`functions/package.json`): re-added `@simplewebauthn/server`, `cookie-parser`, `cors`, `csrf-csrf`, `express-rate-limit`, `@google-cloud/error-reporting`, `@google-cloud/bigquery`, and `jspdf`; `functions` builds from clean install.
+- **Config/lint cleanup**: ESLint ignore patterns and rule relaxations, `NodeNext` module resolution, Express 5 typings, and import cleanups retained.
+
+### Verified
+- `npm run lint` — PASS
+- `npm run typecheck` — PASS
+- `npm test` — 4 files / 22 tests PASS
+- `npm --prefix functions run build` — PASS
+
+### Review
+- Added `docs/security/INTEGRITY-REVIEW-2026-12-10.md` (read-only integrity review) with SHA-256 checksum.
 
 ---
 
 _This CHANGELOG is auto-maintained. Updates are committed as part of the daily autonomous compliance workflow._
-_Last updated: 2026-11-09_
+_Last updated: 2026-12-10_

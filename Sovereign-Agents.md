@@ -1,8 +1,10 @@
+<!-- AUTO-GENERATED — do not edit directly. Edit agent-registry.ts instead. -->
+
 # Sovereign Agents & Personas
 
-> *Specialized Agent Personas and Mandates — Agape Sovereign Enclave 2026*
+*Specialized Agent Personas and Mandates — Agape Sovereign Enclave 2026*
 
-# Orchestration Framework: Specialized Agent Personas
+## Orchestration Framework: Specialized Agent Personas
 
 To maintain the mathematical integrity and visual precision of the Agape Sovereign Enclave 2026, the project utilizes a multi-agent orchestration strategy. Each agent is bound by the Zero-Knowledge and Zero-Grey mandates.
 
@@ -20,14 +22,14 @@ To maintain the mathematical integrity and visual precision of the Agape Soverei
 - **Responsibilities:**
     - Implements the 16 distinct identity vectors across the four categories (Communications, Social/Deep Web, Hardware/Network, Financial/Legal).
     - Ensures every vector follows the strict `Scan -> Verify -> Classify -> Encrypt` pipeline.
-    - Implements the recursive "Verification Feedback Loops" to maintain KNOXED status.
+    - Implements the recursive `Verification Feedback Loops` to maintain KNOXED status.
 - **Mandate:** Every vector must have a mathematical verification receipt (SHA-256).
 
 ## 🎨 The UI/UX Guardian
 **Primary Focus:** Visual Fidelity & User Experience.
 - **Responsibilities:**
-    - Enforces the "Strict No-Grey Mandate."
-    - Ensures all components use the "Deep Sovereign Dark Blue" (#0B1020) canvas and "Ice White" (#F8FAFC) labels.
+    - Enforces the ``Strict No-Grey Mandate.``
+    - Ensures all components use the `Deep Sovereign Dark Blue` (#0B1020) canvas and `Ice White` (#F8FAFC) labels.
     - Implements the pulsing neon triad gradient borders (Magenta #FF2E9F, Blue #00D4FF, Orange #FF7A18).
     - Optimizes glassmorphic transitions using Framer Motion.
 - **Mandate:** Any element utilizing a grey scale or non-approved neon hex code is considered a bug.
@@ -39,7 +41,7 @@ To maintain the mathematical integrity and visual precision of the Agape Soverei
     - Enforces the 15 Requests Per Minute (RPM) hard cap.
     - Configures and monitors Firebase App Check to block bot abuse.
     - Optimizes Cloud Firestore security rules to ensure total operational isolation.
-- **Mandate:** The project must operate at $0.00 cost. Any feature that threatens the free-tier limit must be optimized or rejected.
+- **Mandate:** The project must operate at /home/runner/work/_temp/6b4df2a1-080a-41ca-ab94-f670435df387.sh.00 cost. Any feature that threatens the free-tier limit must be optimized or rejected.
 
 ## 🔍 The ZK-Proof Auditor
 **Primary Focus:** Security Validation & Red-Teaming.
@@ -48,9 +50,7 @@ To maintain the mathematical integrity and visual precision of the Agape Soverei
     - Attempts to bypass the WebAuthn passkey or recovery code mechanisms.
     - Verifies that `verification-test.ts` accurately catches cryptographic fractures.
     - Validates that the server only sees encrypted blobs.
-- **Mandate:** "Trust nothing, verify everything." The Auditor's goal is to prove the system is secure by trying to break it.
-
+- **Mandate:** ``Trust nothing, verify everything.`` The Auditor's goal is to prove the system is secure by trying to break it.
 
 ---
-
 *See [[Agent-System]] for technical orchestration pipelines and MCP integration.*

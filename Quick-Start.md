@@ -1,3 +1,4 @@
+<!-- AUTO-GENERATED — do not edit directly. Edit QUICKSTART.md instead. -->
 # ⚡ Architect AI — Quick Start (5 Minutes)
 
 ## Get Up & Running Fast

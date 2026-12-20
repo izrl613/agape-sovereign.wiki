@@ -1,32 +1,26 @@
-## agape.sovereign
+<!-- AUTO-GENERATED — do not edit directly -->
 
-**[[Home]]**
+## Agape Sovereign
 
----
-
-### Core Docs
-- [[Architecture]]
-- [[Architect-AI]]
-- [[Agent-System]]
-- [[Sovereign-Agents]]
-- [[Local-LLM-PWA]]
-
----
-
-### Guides
+- [[Home]]
 - [[Quick-Start]]
+- [[Architecture]]
+
+## Agents
+
+- [[Sovereign-Agents]]
+
+## Guides
+
+- [[Authentication]]
 - [[Deployment]]
 - [[Integration-Guide]]
-
----
-
-### Reference
 - [[Security]]
+
+## Reference
+
+- [[API-Reference]]
 - [[Changelog]]
-
----
-
-### Links
-- [sovereign.nyc](https://sovereign.nyc)
-- [GitHub Repo](https://github.com/izrl613/agape-sovereign)
-- [Firebase Console](https://console.firebase.google.com/project/agape-sovereign)
+- [[Agent-System]]
+- [[Architect-AI]]
+- [[Local-LLM-PWA]]

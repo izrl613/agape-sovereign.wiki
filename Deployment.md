@@ -1,3 +1,4 @@
+<!-- AUTO-GENERATED — do not edit directly. Edit DEPLOYMENT_GUIDE.md instead. -->
 # 🚀 Architect AI — Complete Deployment Guide
 
 ## Agape Sovereign Enclave 2026 | DIFF Intelligence Platform

@@ -2,7 +2,7 @@
 
 # Authentication System
 
-_Generated on 2026-12-20 15:17 UTC_
+_Generated on 2026-12-21 14:19 UTC_
 
 Agape Sovereign supports two authentication paths:
 

@@ -41,7 +41,7 @@ To maintain the mathematical integrity and visual precision of the Agape Soverei
     - Enforces the 15 Requests Per Minute (RPM) hard cap.
     - Configures and monitors Firebase App Check to block bot abuse.
     - Optimizes Cloud Firestore security rules to ensure total operational isolation.
-- **Mandate:** The project must operate at /home/runner/work/_temp/92566772-483f-4158-b871-20193883505b.sh.00 cost. Any feature that threatens the free-tier limit must be optimized or rejected.
+- **Mandate:** The project must operate at /home/runner/work/_temp/b7344059-dfe9-4ebe-b4b1-9f5eb7ad8d64.sh.00 cost. Any feature that threatens the free-tier limit must be optimized or rejected.
 
 ## 🔍 The ZK-Proof Auditor
 **Primary Focus:** Security Validation & Red-Teaming.
